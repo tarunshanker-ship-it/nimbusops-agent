@@ -1,0 +1,26 @@
+# Agents CLI (google-agents-cli) deployment manifest for Gemini Enterprise Agent Platform
+name: nimbusops-agent
+version: 1.0.0
+deployment_target: agent_runtime
+agent_module: nimbusops.agent
+root_agent: root_agent
+app: app
+python_version: "3.11"
+
+environment:
+  GOOGLE_GENAI_USE_VERTEXAI: "true"
+  NIMBUSOPS_FAST_MODEL: "gemini-2.5-flash"
+  NIMBUSOPS_REASONING_MODEL: "gemini-2.5-pro"
+  NIMBUSOPS_ENABLE_CLOUD_TRACE: "true"
+  NIMBUSOPS_ENABLE_SECRET_MANAGER: "true"
+  NIMBUSOPS_ENABLE_CLOUD_DLP: "true"
+  GEMINI_API_KEY_SECRET_NAME: "nimbusops-gemini-api-key"
+
+observability:
+  opentelemetry: true
+  cloud_trace: true
+  structured_json_logging: true
+
+evaluation:
+  evalset_path: evals/nimbusops.evalset.json
+  eval_config_path: evals/eval_config.json

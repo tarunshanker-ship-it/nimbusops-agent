@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nimbusops-agent"
+version = "1.0.0"
+description = "Synthetic Enterprise IT & Cloud Incident Triage Multi-Agent System built with Google ADK and AgentOps best practices."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-adk>=1.18.0",
+    "google-genai>=1.0.0",
+    "pydantic>=2.7.0",
+    "aiosqlite>=0.20.0",
+    "sqlalchemy>=2.0.0",
+    "opentelemetry-api>=1.27.0",
+    "opentelemetry-sdk>=1.27.0",
+    "opentelemetry-exporter-gcp-trace>=1.7.0",
+    "google-cloud-secret-manager>=2.20.0",
+    "google-cloud-dlp>=3.20.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nimbusops*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "live_eval: live ADK AgentEvaluator tests requiring Gemini/Vertex credentials",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
